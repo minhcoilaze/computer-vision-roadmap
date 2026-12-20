@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Vision · 32 tuần thực hành</title>
+<style>*{box-sizing:border-box}html{scroll-padding-top:100px}body{margin:0;color:#192d38;background:#f4f6f5;font:16px/1.6 'Segoe UI',Arial,sans-serif}main,.bar,header>div{width:min(1120px,92%);margin:auto}header{background:#102d36;color:white;padding:44px 0 39px}header p{color:#d2e4e3;max-width:740px;margin:10px 0 23px;font-size:17px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(32px,5vw,53px);line-height:1.14;letter-spacing:-.035em;margin-top:12px}h2{font-size:26px;line-height:1.29;letter-spacing:-.02em}h3{font-size:17px;line-height:1.45;margin:0 0 5px}small,.tag,b.label{font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase;color:#0a6a62}header small{color:#8be1cc}.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.milestones a{display:block;text-decoration:none;border-top:1px solid #447079;padding-top:11px;color:#e6f0ef;font-size:15px}.milestones b{display:block;font-size:22px;color:#ffe1a8}nav{background:white;position:sticky;top:0;z-index:3;border-bottom:1px solid #dce4e3}.bar,.tools,.meter{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.bar{justify-content:space-between;padding:13px 0}.meter{gap:12px}progress{accent-color:#087864;width:135px;height:13px}button,select,.btn{cursor:pointer;border:1px solid #c3d3cf;border-radius:7px;background:#fff;font:600 14px 'Segoe UI',Arial;color:#20434a;padding:9px 12px}button:hover,.btn:hover,select:hover{background:#eaf7f2}button.primary{background:#08685c;color:white;border-color:#08685c}a{color:#08655c;text-underline-offset:3px}a:hover{text-decoration:underline}main{padding:24px 0 50px}.note{font-size:14px;color:#47616b;margin-bottom:17px}.index{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.index a,.guide,article,.ref{background:white;border:1px solid #d9e3e0;border-radius:12px}.index a{padding:13px 15px;text-decoration:none;color:#19313b;font-weight:650;line-height:1.38}.index a:hover{border-color:#09897c}.index small{display:block;margin-bottom:6px}.guide{margin:12px 0;padding:0 22px}summary{cursor:pointer;font-weight:700;padding:15px 0;font-size:18px;color:#144e50}.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.row{padding:14px 0;border-top:1px solid #e0e8e6}.row p{font-size:15px}.phase{margin:40px 0 20px}.heading{display:grid;grid-template-columns:auto 1fr;gap:17px;align-items:start;margin-bottom:17px}.number{background:#d7ede6;color:#105f55;font-size:21px;font-weight:700;padding:9px 15px;border-radius:10px}.heading p{margin:0;color:#425962}.heading h2{margin:4px 0}.weeks{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{padding:20px 22px;display:flex;flex-direction:column}article h3{font-size:20px;letter-spacing:-.015em;margin:5px 0 12px}article p{font-size:15px}article p b{color:#265560}article label{display:flex;align-items:flex-start;gap:9px;background:#eff6f2;padding:12px;font-size:15px;border-radius:8px;margin:3px 0 13px;cursor:pointer}input[type=checkbox]{flex:none;accent-color:#087461;width:19px;height:19px;margin:3px 0}.done{border-color:#389580}.done label{background:#daf2e5}.ask{font-style:italic;font-size:15px;color:#634616;margin-top:auto;border-left:3px solid #e5b465;padding-left:12px}.links{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:6px;font-size:14px}.links a{font-weight:600}.ref{padding:20px 22px;margin-top:25px}.ref p{font-size:15px}.bottom{margin:35px 0 15px}#message{color:#714e07}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd9827} [hidden]{display:none!important}
+@media(max-width:940px){nav{position:static}.index{grid-template-columns:1fr 1fr}html{scroll-padding-top:12px}.bar{gap:12px}.tools{width:100%}}
+@media(max-width:700px){.weeks,.rows{grid-template-columns:1fr}.milestones{grid-template-columns:1fr 1fr}header{padding:26px 0}.index a{padding:11px;font-size:14px}article,.guide,.ref{padding-left:15px;padding-right:15px}.heading{gap:11px}.number{font-size:17px;padding:6px 10px}h2{font-size:22px}.tools button,.btn,select{padding:8px;font-size:13px}}
+@media print{nav,.index,.note,#message,.footer{display:none}body,header{background:white;color:black}header{padding:8px 0}header p,header small,.milestones b,.milestones a{color:#162d36}h1{font-size:27px}h2{font-size:20px}main,.bar,header>div{width:100%}.phase{break-before:page;margin:0}.weeks,.rows{display:block}article,.row,.ref{break-inside:avoid}article{padding:10px;margin-bottom:9px}article p,article label,.ask,.links,.row p,.ref p,header p{font-size:10pt;line-height:1.35}article h3{font-size:13pt;margin:2px 0}article label{padding:4px}p,.heading{margin-bottom:4px}.heading{break-after:avoid}.guide{border:0;padding:0}summary{list-style:none}input{display:none}a{text-decoration:none}.bottom{break-before:page}}</style>
+</head>
+<body>
+<header>
+<div>
+<small>Lộ trình nghề nghiệp &nbsp; / &nbsp; 32 tuần · 384 giờ</small>
+<h1>Computer Vision Engineer</h1>
+<p>Lộ trình ứng tuyển Intern và Fresher theo hướng xử lý ảnh, phân tích video và triển khai mô hình. Lịch mẫu dành cho người đã biết Python cơ bản, học 12 giờ mỗi tuần.</p>
+<div class="milestones">
+<a href="#w8">
+<b>Tuần 08</b>Dự án OpenCV ↗</a>
+<a href="#w15">
+<b>Tuần 15</b>Ứng tuyển Intern ↗</a>
+<a href="#w24">
+<b>Tuần 24</b>Ứng tuyển Fresher ↗</a>
+<a href="#w32">
+<b>Tuần 32</b>Hoàn thiện hồ sơ ↗</a>
+</div>
+</div>
+</header>
+<nav>
+<div class="bar">
+<div class="meter">
+<progress aria-label="Tiến độ học" id="progress" max="32" value="0">
+</progress>
+<b id="total" aria-live="polite">0 / 32 tuần</b>
+</div>
+<div class="tools">
+<button class="primary" id="next">Học tiếp</button>
+<select aria-label="Lọc tuần" id="filter">
+<option value="all">Tất cả các tuần</option>
+<option value="todo">Chưa hoàn thành</option>
+</select>
+<button id="backup">Sao lưu</button>
+<input type="file" hidden id="file" accept=".json">
+<button id="import">Nhập tiến độ</button>
+<button id="print">In / PDF</button>
+</div>
+</div>
+</nav>
+<main>
+<p class="note">Đánh dấu khi đã làm được bài cuối tuần. Tiến độ lưu tại trình duyệt này nếu được phép. Hãy sao lưu trước khi đổi máy, trình duyệt hoặc vị trí tệp. <span id="message" role="status">
+</span>
+</p>
+<details class="guide" id="start">
+<summary>Bắt đầu từ đâu?</summary>
+<div class="rows">
+<div class="row">
+<h3>Nếu chưa học Python</h3>
+<p>Dành thêm 2–4 tuần trước tuần 1. Tuần đầu luyện biến, vòng lặp, hàm, list và dict. Tiếp theo đọc CSV, dùng pathlib, bắt lỗi và viết lớp đơn giản. Tự tạo chương trình liệt kê ảnh theo thư mục, đếm theo đuôi tệp và ghi báo cáo CSV. Khi làm được mà không chép lời giải, bắt đầu lịch chính.</p>
+</div>
+<div class="row">
+<h3>Nếu đã có nền tảng</h3>
+<p>Thử bài cuối mỗi chặng trước. Chỉ bỏ qua phần bạn có thể tự làm lại, có kết quả kiểm tra và giải thích được câu hỏi phỏng vấn. Nếu đã train YOLO, vẫn nên thử tuần 16 và 19 về chất lượng nhãn và chọn ngưỡng.</p>
+</div>
+<div class="row">
+<h3>Chia 12 giờ mỗi tuần</h3>
+<p>Hai buổi 90 phút học lý thuyết và đọc tài liệu tiếng Anh. Hai buổi 2 giờ viết code. Cuối tuần dành 3 giờ cho thí nghiệm và 2 giờ để kiểm thử, cập nhật README, luyện phỏng vấn hoặc nộp hồ sơ. Nếu học 8 giờ/tuần, dành khoảng 48 tuần. Với 16 giờ/tuần, dự trù 24 tuần.</p>
+</div>
+<div class="row">
+<h3>Buổi đầu tiên · 90 phút</h3>
+<p>Dành 15 phút tạo repo và môi trường, 20 phút đọc một ảnh và in shape, dtype, 35 phút mở rộng cho cả thư mục, 20 phút thử tệp hỏng và viết lệnh chạy. Commit đầu tiên nên chứa mã và README. Loại venv, dữ liệu riêng và weights lớn khỏi Git.</p>
+</div>
+<div class="row">
+<h3>Thiết bị</h3>
+<p>Mục tiêu ban đầu là máy có khoảng 8 GB RAM, dùng CPU để xử lý ảnh và kiểm thử. Khi cần train, có thể dùng GPU đám mây nếu sẵn có và dữ liệu được phép tải lên. Máy yếu thì giảm số mẫu, batch và số epoch, ghi rõ giới hạn. Không cần mua thiết bị Edge cho 32 tuần này.</p>
+</div>
+</div>
+</details>
+<div class="index">
+<a href="#p0">
+<small>Tuần 01–04</small>Python, dữ liệu và toán</a>
+<a href="#p1">
+<small>Tuần 05–08</small>Xử lý ảnh và hình học</a>
+<a href="#p2">
+<small>Tuần 09–12</small>Học máy và PyTorch</a>
+<a href="#p3">
+<small>Tuần 13–16</small>Phân loại và chuẩn bị nhãn</a>
+<a href="#p4">
+<small>Tuần 17–20</small>Phát hiện đối tượng</a>
+<a href="#p5">
+<small>Tuần 21–24</small>Phân đoạn và theo dõi</a>
+<a href="#p6">
+<small>Tuần 25–28</small>Triển khai mô hình</a>
+<a href="#p7">
+<small>Tuần 29–32</small>Vận hành và phỏng vấn</a>
+</div>
+<details class="guide" id="projects">
+<summary>Ba dự án trong hồ sơ</summary>
+<div class="rows">
+<div class="row">
+<h3>01 · surface-inspector  /  Tuần 4–8</h3>
+<p>Đầu vào là ảnh bìa, đầu ra là vùng lỗi và quyết định đạt hoặc lỗi. So sánh hai cách đặt ngưỡng, nêu tình huống báo nhầm và bỏ sót. Công bố đây là mô phỏng có kiểm soát. Không suy rộng kết quả sang dây chuyền nhà máy.</p>
+</div>
+<div class="row">
+<h3>02 · image-classifier  /  Tuần 9–14</h3>
+<p>Dùng một tập chia nhất quán để so HOG + SVM, CNN nhỏ và transfer learning. Báo macro F1, thời gian và giới hạn của phép so sánh với mô hình đã tiền huấn luyện. Giữ cấu hình, checkpoint và ví dụ lỗi.</p>
+</div>
+<div class="row">
+<h3>03 · people-counter  /  Tuần 15–31</h3>
+<p>Bản đầu phát hiện người, bản tiếp theo đếm lượt theo chiều, bản cuối có dịch vụ và thử lỗi. Penn-Fudan dùng cho ảnh, MOT17 dùng cho video. Đo riêng từng miền dữ liệu. Không suy từ mAP ảnh sang độ chính xác đếm. Mã track chỉ có ý nghĩa trong video, không dùng nhận dạng danh tính.</p>
+</div>
+<div class="row">
+<h3>Mẫu README dùng chung</h3>
+<p>Bài toán và giới hạn → nguồn dữ liệu, quyền sử dụng và cách chia → cài đặt → lệnh train, đánh giá và demo → bảng kết quả → ví dụ lỗi → việc sẽ sửa. Giữ mã trong src/, test trong tests/, cấu hình trong configs/ và báo cáo trong reports/. Chỉ đăng dữ liệu, ảnh và weights nếu có quyền.</p>
+</div>
+<div class="row">
+<h3>Nhật ký mỗi thí nghiệm</h3>
+<p>Ghi ngày, mã commit, phiên bản dữ liệu, seed, cấu hình, phần cứng, thời lượng, chỉ số validation, thay đổi duy nhất và quyết định tiếp theo. Đặt tên rõ cho tập test. Nếu dùng test để điều chỉnh mô hình, cần một tập giữ lại mới để đánh giá cuối.</p>
+</div>
+</div>
+</details>
+<details class="guide" id="career">
+<summary>Ứng tuyển song song</summary>
+<div class="rows">
+<div class="row">
+<h3>Tuần 8 · Đọc tin tuyển dụng</h3>
+<p>Lưu khoảng 5 mô tả phù hợp địa điểm và trình độ. Kiểm tra điều kiện sinh viên, thời gian làm việc, ngoại ngữ và yêu cầu C++ trước khi chọn. Lập bảng gồm vị trí, yêu cầu, bằng chứng, phần còn thiếu, hạn nộp và trạng thái.</p>
+</div>
+<div class="row">
+<h3>Tuần 15 · Thử sức Intern</h3>
+<p>Sẵn sàng khi tự chạy lại hai dự án, xử lý ảnh bằng NumPy, viết vòng lặp PyTorch và giải thích cách tránh rò rỉ dữ liệu. Có thể nộp sớm hơn nếu đã đáp ứng mô tả. Với công việc yêu cầu detection, thêm demo tuần 20.</p>
+</div>
+<div class="row">
+<h3>Tuần 24 · Nhắm Fresher</h3>
+<p>Tự chuyển định dạng nhãn, fine-tune detector, chọn ngưỡng từ validation và giải thích một lỗi tracking trên video. Từ đây có thể gửi 3–5 hồ sơ phù hợp mỗi tuần nếu có vị trí, đồng thời tiếp tục học triển khai.</p>
+</div>
+<div class="row">
+<h3>Khi viết CV</h3>
+<p>Dùng cấu trúc hành động, dữ liệu, phép đo và kết quả. Ví dụ điền số thật vào câu “Trên [số] đoạn video, tôi thay [phương pháp A] bằng [B], đưa sai số đếm từ [x] xuống [y] tại [FPS] trên [thiết bị].” Nếu không cải thiện, trình bày kết luận đo được.</p>
+</div>
+<div class="row">
+<h3>Mỗi hai tuần</h3>
+<p>Nếu ít được gọi, rà điều kiện bắt buộc, độ rõ của CV và khả năng mở demo. Nếu vướng vòng kỹ thuật, ghi lại câu hỏi, bổ sung một bài test hoặc thí nghiệm rồi trả lời lại bằng lời của mình. Mốc tuần là gợi ý, không bảo đảm được tuyển.</p>
+</div>
+</div>
+</details>
+<details class="guide" id="branches">
+<summary>Chọn chuyên sâu theo công việc</summary>
+<div class="rows">
+<div class="row">
+<h3>Camera AI và Edge · Thêm 4–6 tuần</h3>
+<p>Kế thừa đồ án. Chọn một thiết bị thật và runtime phù hợp như Jetson với TensorRT hoặc Intel với OpenVINO. So sánh FP32, FP16 và INT8 nếu hỗ trợ, hiệu chuẩn trên dữ liệu đại diện tách khỏi test. Đo độ chính xác, p95, p99, FPS duy trì, nhiệt và điện năng nếu có dụng cụ. Tích hợp cảm biến ngoài, kiểm tra timestamp, gửi sự kiện MQTT và thử mất mạng. Đây là phần mở rộng theo đồ án của ZIP.</p>
+</div>
+<div class="row">
+<h3>Robotics và 3D · Thêm 5–8 tuần</h3>
+<p>Quay lại Phase 3 của GitHub. Hiệu chuẩn camera, tìm cặp điểm, ước lượng F và E với RANSAC, chọn tư thế camera, tam giác hóa và đo sai số chiếu lại. Dựng đám mây điểm từ hai góc chụp rồi học PnP, stereo, SfM và SLAM. Bổ sung C++ và ROS 2 nếu công việc yêu cầu.</p>
+</div>
+<div class="row">
+<h3>Kiểm tra công nghiệp · Thêm 3–5 tuần</h3>
+<p>Mở rộng dự án 1 với dữ liệu hợp lệ từ nhiều lô. Kiểm soát ánh sáng, thử phân đoạn bằng U-Net hoặc phát hiện bất thường, báo recall từng loại lỗi, thời gian mỗi ảnh và chi phí bỏ sót. Tách test theo lô sản xuất.</p>
+</div>
+<div class="row">
+<h3>Nghiên cứu mô hình · Thêm 4–6 tuần</h3>
+<p>Chọn một câu hỏi hẹp như ảnh hưởng của kích thước patch trong ViT. Đọc phần attention của Phase 5, tái hiện một thí nghiệm nhỏ và kiểm tra từng biến. Học CLIP, SAM, diffusion, NeRF hoặc Gaussian Splatting theo đúng đề tài.</p>
+</div>
+</div>
+</details>
+<section class="phase" id="p0">
+<div class="heading">
+<span class="number">01</span>
+<div>
+<small>Tuần 01–04 · 48 giờ</small>
+<h2>Python, dữ liệu và toán</h2>
+<p>Viết công cụ kiểm tra dữ liệu ảnh và giải thích được từng phép biến đổi.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w1">
+<small>Tuần 01 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Môi trường và Git</h3>
+<p>
+<b>Học</b> · Hàm, vòng lặp, list, dict, pathlib, xử lý ngoại lệ. Học terminal qua các lệnh xem thư mục, tìm tệp, chuyển hướng đầu ra và đọc log.</p>
+<p>
+<b>Thực hành</b> · Tạo thư mục dự án, môi trường venv, .gitignore và nhánh Git. Cài NumPy, OpenCV, pytest. Viết inspect_images.py nhận đường dẫn từ dòng lệnh, báo số ảnh đọc được, ảnh hỏng và kích thước.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 1">
+<span>
+<b>Đạt khi</b> · Thử thư mục rỗng, 10 ảnh tốt và một tệp giả ảnh. Lưu lệnh chạy, phiên bản Python và thư viện vào README. Tạo lại môi trường và chạy được từ đầu.</span>
+</label>
+<p class="ask">Vì sao cần cô lập thư viện theo dự án?</p>
+<div class="links">
+<a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Python Tutorial</a>
+<a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">Pro Git · Ch. 1–3</a>
+<a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener noreferrer">pytest · Get started</a>
+</div>
+</article>
+<article id="w2">
+<small>Tuần 02 &nbsp; / &nbsp; 12 giờ</small>
+<h3>NumPy và biểu diễn ảnh</h3>
+<p>
+<b>Học</b> · Shape, dtype, trục HWC và CHW, slicing, broadcasting, bộ nhớ, RGB và BGR. Ôn độ phức tạp của vòng lặp.</p>
+<p>
+<b>Thực hành</b> · Cắt vùng quan tâm, đổi màu, chuẩn hóa về [0, 1], tạo ảnh xám bằng NumPy. So sánh vòng lặp và phép toán vector trên cùng 20 ảnh.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 2">
+<span>
+<b>Đạt khi</b> · Kiểm tra kích thước, thứ tự kênh và miền giá trị bằng pytest. Ghi thời gian trung vị và giải thích một lỗi tràn số uint8.</span>
+</label>
+<p class="ask">Tại sao cộng độ sáng có thể khiến pixel tối đi?</p>
+<div class="links">
+<a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" rel="noopener noreferrer">NumPy căn bản</a>
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+<a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener noreferrer">pytest · Get started</a>
+</div>
+</article>
+<article id="w3">
+<small>Tuần 03 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Đại số và hình học ảnh</h3>
+<p>
+<b>Học</b> · Vector, tích vô hướng, chuẩn, nhân ma trận và tọa độ đồng nhất. Nắm trực giác trị riêng, PCA và SVD qua ví dụ nén ảnh.</p>
+<p>
+<b>Thực hành</b> · Tự viết phép dịch, co giãn và xoay các góc của một hình chữ nhật bằng ma trận 3×3. Vẽ kết quả lên ảnh và đối chiếu với OpenCV.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 3">
+<span>
+<b>Đạt khi</b> · Áp dụng ma trận nghịch đảo để khôi phục tọa độ gốc. Viết kiểm thử sai số trên điểm thực trước khi làm tròn và giải thích thứ tự nhân ma trận.</span>
+</label>
+<p class="ask">Đổi thứ tự xoay và dịch ảnh sẽ ảnh hưởng gì?</p>
+<div class="links">
+<a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" rel="noopener noreferrer">3Blue1Brown · Đại số</a>
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+</div>
+</article>
+<article id="w4">
+<small>Tuần 04 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Xác suất và cách chia dữ liệu</h3>
+<p>
+<b>Học</b> · Kỳ vọng, phương sai, xác suất có điều kiện, mất cân bằng lớp, precision, recall, F1. Phân biệt train, validation và test.</p>
+<p>
+<b>Thực hành</b> · Lên kịch bản chụp các tấm bìa có hoặc không có vết mực. Tạo CSV gồm đường dẫn, mã tấm, buổi chụp và nhãn. Chia nhóm theo vật thể trước khi tăng cường dữ liệu.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 4">
+<span>
+<b>Đạt khi</b> · Tự tính confusion matrix, precision và recall trên 10 dự đoán. Đối chiếu thư viện và viết kiểm tra để một mã tấm chỉ nằm trong một tập.</span>
+</label>
+<p class="ask">Vì sao chia ngẫu nhiên các ảnh gần giống nhau làm kết quả quá lạc quan?</p>
+<div class="links">
+<a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">scikit-learn · Lỗi thường gặp</a>
+<a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn · Đánh giá</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p1">
+<div class="heading">
+<span class="number">02</span>
+<div>
+<small>Tuần 05–08 · 48 giờ</small>
+<h2>Xử lý ảnh và hình học</h2>
+<p>Tìm lỗi bề mặt trong ảnh chụp có kiểm soát bằng OpenCV.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w5">
+<small>Tuần 05 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Tự viết bộ lọc ảnh</h3>
+<p>
+<b>Học</b> · Tích chập, tương quan chéo, kernel, stride, padding và trực giác miền tần số. Tìm hiểu histogram, Gaussian, Sobel, Laplacian.</p>
+<p>
+<b>Thực hành</b> · Dùng NumPy viết bộ lọc 3×3, làm mờ Gaussian và phát hiện biên Sobel. Thử kernel bất đối xứng, sau đó đối chiếu OpenCV với cùng cách xử lý biên.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 5">
+<span>
+<b>Đạt khi</b> · Tạo lưới ảnh trước và sau lọc. Kiểm tra trên ảnh hằng và ảnh có một điểm sáng. Giải thích dấu của gradient và sai khác tại biên.</span>
+</label>
+<p class="ask">Khi nào tích chập và tương quan chéo cho cùng kết quả?</p>
+<div class="links">
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+<a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" rel="noopener noreferrer">NumPy căn bản</a>
+</div>
+</article>
+<article id="w6">
+<small>Tuần 06 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Tách vết lỗi khỏi nền</h3>
+<p>
+<b>Học</b> · Ảnh xám, HSV, Lab, cân bằng histogram, ngưỡng cố định, Otsu, ngưỡng thích nghi, co và giãn, opening và closing.</p>
+<p>
+<b>Thực hành</b> · Chụp khoảng 60 ảnh từ ít nhất 20 tấm bìa độc lập, đủ cả hai nhãn ở mỗi tập. Thử Otsu và ngưỡng thích nghi trên vùng cần kiểm tra. Lọc nhiễu theo diện tích thành phần liên thông.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 6">
+<span>
+<b>Đạt khi</b> · Xuất ảnh phủ vùng lỗi và CSV có mã ảnh, số vùng, diện tích lớn nhất và dự đoán. So sánh hai phương pháp trên validation trong hai điều kiện sáng.</span>
+</label>
+<p class="ask">Opening có thể xóa mất loại lỗi nào?</p>
+<div class="links">
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+<a href="https://docs.opencv.org/4.x/d9/df8/tutorial_root.html" target="_blank" rel="noopener noreferrer">OpenCV Tutorials</a>
+</div>
+</article>
+<article id="w7">
+<small>Tuần 07 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Căn chỉnh ảnh bằng đặc trưng</h3>
+<p>
+<b>Học</b> · Điểm góc, SIFT và ORB, ghép cặp đặc trưng, homography và RANSAC. Phân biệt biến đổi affine với phối cảnh.</p>
+<p>
+<b>Thực hành</b> · Chụp một bìa in có họa tiết từ ba góc. Ghép đặc trưng ORB, loại cặp sai bằng RANSAC, đưa ảnh về mặt phẳng chuẩn. Thử lại trên bìa trơn của dự án.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 7">
+<span>
+<b>Đạt khi</b> · Lưu ảnh ghép điểm, số cặp khớp hợp lệ và một ca thất bại. Với bìa ít họa tiết, thử dùng bốn góc hoặc cố định camera, ghi rõ lựa chọn.</span>
+</label>
+<p class="ask">Vì sao phép biến đổi này hoạt động tốt với mặt phẳng?</p>
+<div class="links">
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+</div>
+</article>
+<article id="w8">
+<small>Tuần 08 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Dự án 1 · Kiểm tra bề mặt</h3>
+<p>
+<b>Học</b> · Chọn ngưỡng theo chi phí bỏ sót và báo nhầm. Tách thời gian đọc ảnh khỏi thời gian xử lý. Hiểu giới hạn của tập mẫu nhỏ.</p>
+<p>
+<b>Thực hành</b> · Khóa cấu hình trên validation, chạy một lần trên test. Đóng gói chương trình nhận thư mục ảnh và file cấu hình, xuất ảnh minh họa cùng báo cáo.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 8">
+<span>
+<b>Đạt khi</b> · README có lệnh chạy, số mẫu từng tập, F1, recall lớp lỗi, thời gian mỗi ảnh và phân tích các ca sai. Nếu chưa thấy lỗi, thử riêng một ảnh thiếu sáng và ghi nhận giới hạn.</span>
+</label>
+<p class="ask">Khi nào bạn chọn phương pháp cổ điển thay cho mạng học sâu?</p>
+<div class="links">
+<a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn · Đánh giá</a>
+<a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener noreferrer">pytest · Get started</a>
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p2">
+<div class="heading">
+<span class="number">03</span>
+<div>
+<small>Tuần 09–12 · 48 giờ</small>
+<h2>Học máy và PyTorch</h2>
+<p>Tự xây vòng lặp huấn luyện có thể chạy lại và tìm nguyên nhân mô hình học kém.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w9">
+<small>Tuần 09 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Từ đặc trưng đến mô hình học máy</h3>
+<p>
+<b>Học</b> · HOG, SVM tuyến tính, logistic regression, chuẩn hóa, regularization và mô hình mốc để so sánh.</p>
+<p>
+<b>Thực hành</b> · Tải CIFAR-10 qua torchvision. Chia phần train thành train và validation theo tỷ lệ lớp với seed cố định. Chọn tập con cân bằng nếu máy yếu. Dùng HOG và LinearSVC để phân loại.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 9">
+<span>
+<b>Đạt khi</b> · Lưu danh sách mẫu và điểm macro F1 trên validation. Chỉ fit các phép chuẩn hóa trên train. Giữ nguyên cách chia khi chuyển sang CNN.</span>
+</label>
+<p class="ask">Một mô hình luôn đoán lớp phổ biến có thể đạt accuracy cao đến đâu?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch · CIFAR-10</a>
+<a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">scikit-learn · Lỗi thường gặp</a>
+<a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n</a>
+</div>
+</article>
+<article id="w10">
+<small>Tuần 10 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Đạo hàm và lan truyền ngược</h3>
+<p>
+<b>Học</b> · Đạo hàm riêng, gradient, quy tắc dây chuyền, softmax, cross-entropy, SGD, momentum và learning rate.</p>
+<p>
+<b>Thực hành</b> · Dùng NumPy huấn luyện bộ phân loại tuyến tính trên hai lớp. Tự tính gradient của một trọng số, sau đó kiểm chứng bằng sai phân hữu hạn và autograd.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 10">
+<span>
+<b>Đạt khi</b> · Vẽ loss theo số bước cho ba learning rate. Báo sai số gradient và chỉ ra một ví dụ cập nhật quá mạnh.</span>
+</label>
+<p class="ask">Tại sao tăng learning rate đôi khi làm loss tăng?</p>
+<div class="links">
+<a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer">3Blue1Brown · Mạng nơ-ron</a>
+<a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n</a>
+<a href="https://pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener noreferrer">PyTorch · Learn the Basics</a>
+</div>
+</article>
+<article id="w11">
+<small>Tuần 11 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Tự viết vòng lặp PyTorch</h3>
+<p>
+<b>Học</b> · Tensor, device, dtype, Dataset, DataLoader, nn.Module, forward, backward, optimizer, train và eval.</p>
+<p>
+<b>Thực hành</b> · Viết train.py và evaluate.py. Huấn luyện mạng nhỏ trên 32 mẫu, tắt augmentation để kiểm tra liệu mô hình có học thuộc được tập này. Lưu weights, optimizer, epoch và cấu hình.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 11">
+<span>
+<b>Đạt khi</b> · Tải lại checkpoint để suy luận cùng một batch trong chế độ eval và đối chiếu đầu ra. Nếu loss đứng yên, kiểm tra nhãn, gradient, optimizer và dữ liệu đầu vào.</span>
+</label>
+<p class="ask">model.eval() và torch.no_grad() khác nhau thế nào?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener noreferrer">PyTorch · Learn the Basics</a>
+<a href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch · CIFAR-10</a>
+</div>
+</article>
+<article id="w12">
+<small>Tuần 12 &nbsp; / &nbsp; 12 giờ</small>
+<h3>CNN đầu tiên</h3>
+<p>
+<b>Học</b> · Kênh, kích thước đầu ra, receptive field, pooling, BatchNorm, ReLU, dropout và weight decay.</p>
+<p>
+<b>Thực hành</b> · Xây CNN nhỏ cho CIFAR-10. Ghi kích thước tensor qua từng tầng. Huấn luyện với tập chia tuần 9, ghi train loss, validation loss và macro F1 mỗi epoch.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 12">
+<span>
+<b>Đạt khi</b> · Vẽ đường học, chọn checkpoint bằng validation và so sánh với HOG trên cùng số mẫu. Chỉ ra dấu hiệu overfit hoặc underfit từ đường học.</span>
+</label>
+<p class="ask">Tăng padding và stride ảnh hưởng kích thước đầu ra ra sao?</p>
+<div class="links">
+<a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n</a>
+<a href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch · CIFAR-10</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p3">
+<div class="heading">
+<span class="number">04</span>
+<div>
+<small>Tuần 13–16 · 48 giờ</small>
+<h2>Phân loại và chuẩn bị nhãn</h2>
+<p>Hoàn thiện dự án phân loại, bắt đầu ứng tuyển và chuẩn bị dữ liệu phát hiện người.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w13">
+<small>Tuần 13 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Transfer learning có kiểm soát</h3>
+<p>
+<b>Học</b> · ResNet, kết nối tắt, MobileNet, trọng số tiền huấn luyện, đóng băng tầng và fine-tuning. Đọc về patch và attention của ViT để so sánh.</p>
+<p>
+<b>Thực hành</b> · Thay tầng cuối của ResNet-18 hoặc MobileNet. Dùng chuẩn hóa và kích thước đầu vào phù hợp với weights. So sánh chỉ học đầu phân loại với mở thêm block cuối.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 13">
+<span>
+<b>Đạt khi</b> · Ghi số tham số được cập nhật, thời gian và macro F1. Tách biệt ảnh hưởng của đổi kích thước đầu vào khi so với CNN tuần 12.</span>
+</label>
+<p class="ask">Khi nào bạn mở thêm tầng để huấn luyện?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch · Transfer learning</a>
+<a href="https://docs.pytorch.org/vision/stable/models.html" target="_blank" rel="noopener noreferrer">TorchVision · Models</a>
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+</div>
+</article>
+<article id="w14">
+<small>Tuần 14 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Dự án 2 · Phân loại ảnh</h3>
+<p>
+<b>Học</b> · Augmentation an toàn cho nhãn, early stopping, confusion matrix, recall từng lớp và phân tích cặp lớp dễ nhầm.</p>
+<p>
+<b>Thực hành</b> · Thử thay đổi một yếu tố như lật ngang hoặc random crop. Khóa mô hình tốt nhất theo validation rồi đánh giá trên test CIFAR-10. Viết predict.py cho ảnh ngoài tập.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 14">
+<span>
+<b>Đạt khi</b> · Lập bảng thí nghiệm, báo macro F1 và accuracy trên test, trình bày ba dự đoán sai. Viết README tiếng Anh ngắn và chuẩn bị demo hai phút.</span>
+</label>
+<p class="ask">Nếu accuracy tăng nhưng macro F1 giảm, bạn sẽ kiểm tra điều gì?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch · CIFAR-10</a>
+<a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn · Đánh giá</a>
+<a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">scikit-learn · Lỗi thường gặp</a>
+</div>
+</article>
+<article id="w15">
+<small>Tuần 15 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Hồ sơ Intern và dữ liệu phát hiện</h3>
+<p>
+<b>Học</b> · Đọc yêu cầu công việc, tách kỹ năng bắt buộc và điểm cộng. Học bounding box, định dạng xyxy, xywh, YOLO chuẩn hóa và COCO.</p>
+<p>
+<b>Thực hành</b> · Ghim hai dự án trên GitHub khi đã kiểm tra quyền dữ liệu. Soạn CV một trang. Tải Penn-Fudan theo hướng dẫn TorchVision, chuyển mask từng người thành hộp và nhãn YOLO.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 15">
+<span>
+<b>Đạt khi</b> · Chuyển nhãn đi và về với sai số tối đa một pixel, vẽ lại 20 ảnh. Nếu tự chạy và giải thích được hai dự án, gửi hồ sơ tới các vị trí Intern phù hợp.</span>
+</label>
+<p class="ask">Điểm khác nhau giữa tọa độ góc và tọa độ tâm là gì?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html" target="_blank" rel="noopener noreferrer">TorchVision · Penn-Fudan</a>
+<a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener noreferrer">Ultralytics · Detection</a>
+</div>
+</article>
+<article id="w16">
+<small>Tuần 16 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Kiểm định nhãn và phiên bản dữ liệu</h3>
+<p>
+<b>Học</b> · Trùng lặp, thiếu nhãn, vùng bị che, ảnh âm tính, nguồn dữ liệu, giấy phép và tăng cường ảnh kèm hộp.</p>
+<p>
+<b>Thực hành</b> · Tạo manifest có mã ảnh, nguồn, nhóm cảnh và tập chia cho Penn-Fudan. Tách các khung cảnh gần trùng vào cùng nhóm. Viết script phát hiện hộp rỗng, vượt biên hoặc sai lớp.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 16">
+<span>
+<b>Đạt khi</b> · Tạo báo cáo số ảnh, số người, phân bố kích thước hộp theo tập. Kiểm thử bằng ba nhãn hỏng tự tạo và kiểm tra phép lật ngang cả ảnh lẫn hộp.</span>
+</label>
+<p class="ask">Nếu ảnh có người nhưng thiếu nhãn thì mô hình học được gì?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html" target="_blank" rel="noopener noreferrer">TorchVision · Penn-Fudan</a>
+<a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener noreferrer">Ultralytics · Detection</a>
+<a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">scikit-learn · Lỗi thường gặp</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p4">
+<div class="heading">
+<span class="number">05</span>
+<div>
+<small>Tuần 17–20 · 48 giờ</small>
+<h2>Phát hiện đối tượng</h2>
+<p>Tinh chỉnh YOLO, đo hiệu quả và chọn ngưỡng phù hợp với chi phí bỏ sót.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w17">
+<small>Tuần 17 &nbsp; / &nbsp; 12 giờ</small>
+<h3>IoU, NMS và phát hiện người</h3>
+<p>
+<b>Học</b> · So sánh cách hoạt động của Faster R-CNN, YOLO và DETR. Phân biệt điểm tin cậy, IoU ghép dự đoán với nhãn và IoU dùng khi loại hộp trùng.</p>
+<p>
+<b>Thực hành</b> · Tự viết IoU, NMS bằng NumPy, thử các hộp trùng hoàn toàn, tách rời và lồng nhau. Chạy YOLO bản nhỏ có sẵn, chỉ giữ lớp người, trên validation.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 17">
+<span>
+<b>Đạt khi</b> · Có kiểm thử cho IoU và NMS cùng kết quả mốc trước fine-tuning. Ghi rõ cách quy đổi mã lớp người giữa hai bộ nhãn.</span>
+</label>
+<p class="ask">Khi hai người đứng sát nhau, NMS có thể làm mất dự đoán nào?</p>
+<div class="links">
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+<a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener noreferrer">Ultralytics · Detection</a>
+</div>
+</article>
+<article id="w18">
+<small>Tuần 18 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Tinh chỉnh detector</h3>
+<p>
+<b>Học</b> · Kích thước ảnh, batch, learning rate, warm-up, mixed precision và giới hạn bộ nhớ. So sánh một lần chạy gốc và một lần cải tiến.</p>
+<p>
+<b>Thực hành</b> · Kiểm tra nhanh trên vài ảnh trước khi train. Fine-tune YOLO một lớp với seed và cấu hình đã ghi. Chỉ thay một tham số, ví dụ kích thước đầu vào.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 18">
+<span>
+<b>Đạt khi</b> · Lưu weights, phiên bản dữ liệu, log, thời gian, mAP50 và mAP50–95 của mỗi lần chạy trên validation. Ghi cả lần chạy không cải thiện.</span>
+</label>
+<p class="ask">Khi GPU hết bộ nhớ, bạn sẽ thay đổi gì trước?</p>
+<div class="links">
+<a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener noreferrer">Ultralytics · Detection</a>
+<a href="https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html" target="_blank" rel="noopener noreferrer">TorchVision · Penn-Fudan</a>
+</div>
+</article>
+<article id="w19">
+<small>Tuần 19 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Chọn ngưỡng theo chi phí lỗi</h3>
+<p>
+<b>Học</b> · Precision–recall, AP, FN là bỏ sót và FP là báo nhầm. Phân biệt lỗi định vị, hộp trùng và lỗi bỏ sót.</p>
+<p>
+<b>Thực hành</b> · Giả sử bỏ sót đắt gấp ba lần báo nhầm. Trên validation, quét ngưỡng tin cậy từ 0,1 đến 0,9 và giảm 3 × FN + FP với ghép một-một ở IoU 0,5. Thử lại khi hai loại lỗi có giá bằng nhau.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 19">
+<span>
+<b>Đạt khi</b> · Vẽ đường precision–recall, ghi ngưỡng chọn và lý do. Báo thêm kết quả trên ảnh mờ, thiếu sáng hoặc bị che, tách khỏi số liệu ảnh gốc.</span>
+</label>
+<p class="ask">Tại sao cùng một mô hình lại cần hai ngưỡng cho hai mục tiêu khác nhau?</p>
+<div class="links">
+<a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn · Đánh giá</a>
+<a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener noreferrer">Ultralytics · Detection</a>
+</div>
+</article>
+<article id="w20">
+<small>Tuần 20 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Dự án 3 · Phát hiện người</h3>
+<p>
+<b>Học</b> · Phân biệt mAP trên dải ngưỡng với precision và recall tại ngưỡng vận hành. Đọc kết quả theo kích thước vật thể.</p>
+<p>
+<b>Thực hành</b> · Chốt cấu hình, chạy test một lần, lưu kết quả và tạo demo nhận một ảnh. Ghi rõ giới hạn của bộ ảnh nhỏ, quyền sử dụng và bối cảnh dễ bỏ sót.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 20">
+<span>
+<b>Đạt khi</b> · Viết thẻ mô hình có dữ liệu, cách huấn luyện, mAP50–95, precision, recall và ví dụ lỗi. Trình bày dự án trong ba phút và cập nhật CV bằng số liệu đã đo.</span>
+</label>
+<p class="ask">Bạn chứng minh việc fine-tune có ích bằng phép so sánh nào?</p>
+<div class="links">
+<a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener noreferrer">Ultralytics · Detection</a>
+<a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn · Đánh giá</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p5">
+<div class="heading">
+<span class="number">06</span>
+<div>
+<small>Tuần 21–24 · 48 giờ</small>
+<h2>Phân đoạn và theo dõi</h2>
+<p>Tạo mặt nạ từng người và đếm lượt qua vạch mà không đếm trùng.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w21">
+<small>Tuần 21 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Phân đoạn từng đối tượng</h3>
+<p>
+<b>Học</b> · Phân biệt phân đoạn ngữ nghĩa và phân đoạn từng cá thể. Đọc U-Net, Mask R-CNN và SAM. Học Dice, mask IoU và ảnh hưởng của đường biên.</p>
+<p>
+<b>Thực hành</b> · Tận dụng mask Penn-Fudan và tập chia cũ. Chạy Mask R-CNN có sẵn, ghép các mask người thành mask nhị phân để đánh giá vùng người. Nếu đủ GPU, fine-tune phần dự đoán mask.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 21">
+<span>
+<b>Đạt khi</b> · So sánh IoU vùng người với cách tô kín hộp detector trên cùng validation. Minh họa ba ảnh giao nhau hoặc khó tách và ghi rõ đây là điểm theo vùng, không phải AP từng cá thể.</span>
+</label>
+<p class="ask">Khi nào chỉ bounding box là chưa đủ?</p>
+<div class="links">
+<a href="https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html" target="_blank" rel="noopener noreferrer">TorchVision · Penn-Fudan</a>
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+</div>
+</article>
+<article id="w22">
+<small>Tuần 22 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Từ ảnh sang video</h3>
+<p>
+<b>Học</b> · Đọc FPS, frame index và timestamp. Học optical flow Lucas–Kanade, Kalman, ghép cặp và vòng đời của một track.</p>
+<p>
+<b>Thực hành</b> · Chọn hai chuỗi khác cảnh trong phần train của MOT17 có nhãn, mỗi chuỗi chỉ lấy một phiên bản. Dùng một chuỗi để chỉnh, giữ chuỗi kia để đánh giá. Chạy detector và nối hộp bằng IoU làm mốc.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 22">
+<span>
+<b>Đạt khi</b> · Xuất tệp theo khung hình có ID tạm thời, hộp và điểm. Kiểm tra tỉ lệ tọa độ sau resize. Lưu đoạn có che khuất và mô tả vì sao ID đổi.</span>
+</label>
+<p class="ask">Vì sao không thể cộng số người phát hiện ở từng khung hình để đếm lượt?</p>
+<div class="links">
+<a href="https://motchallenge.net/data/MOT17/" target="_blank" rel="noopener noreferrer">MOTChallenge · MOT17</a>
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+</div>
+</article>
+<article id="w23">
+<small>Tuần 23 &nbsp; / &nbsp; 12 giờ</small>
+<h3>ByteTrack và đếm qua vạch</h3>
+<p>
+<b>Học</b> · So sánh SORT, DeepSORT và ByteTrack. Học track bị mất, đổi ID, vùng đệm và hướng cắt vạch.</p>
+<p>
+<b>Thực hành</b> · Dùng cùng detector để thay bộ ghép IoU bằng ByteTrack. Theo dõi điểm giữa cạnh đáy hộp qua hai phía vạch. Chỉ tính khi đổi phía rõ ràng, có quy tắc riêng cho quay đầu.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 23">
+<span>
+<b>Đạt khi</b> · Tự gán nhãn lượt qua vạch trên đoạn phát triển. Kiểm thử đứng sát vạch, đi ngược và biến mất ngắn. Lưu thời điểm, hướng và mã lượt vào CSV.</span>
+</label>
+<p class="ask">Nếu một người dừng ngay trên vạch, cách nào hạn chế đếm lặp?</p>
+<div class="links">
+<a href="https://docs.ultralytics.com/modes/track/" target="_blank" rel="noopener noreferrer">Ultralytics · Tracking</a>
+<a href="https://motchallenge.net/data/MOT17/" target="_blank" rel="noopener noreferrer">MOTChallenge · MOT17</a>
+</div>
+</article>
+<article id="w24">
+<small>Tuần 24 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Đánh giá video và nộp Fresher</h3>
+<p>
+<b>Học</b> · IDF1, số lần đổi ID, tốc độ xử lý và sai số đếm. Phân biệt chất lượng bám đối tượng với độ chính xác của số lượt.</p>
+<p>
+<b>Thực hành</b> · Chốt tham số, đánh dấu lượt thực ở chuỗi giữ lại trước khi xem dự đoán. Đánh giá hai cách theo dõi trên cùng đoạn. Nếu dùng TrackEval, tuân theo quy ước lớp và vùng bỏ qua của MOT.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 24">
+<span>
+<b>Đạt khi</b> · Báo chênh lệch số lượt theo chiều, FPS và ba tình huống sai. Ghi IDF1 nếu đã đối chiếu với nhãn ID. Quay demo ngắn được phép chia sẻ hoặc dựng cảnh mô phỏng. Bắt đầu nộp Fresher phù hợp.</span>
+</label>
+<p class="ask">Vì sao tổng lượt đúng vẫn có thể che giấu cả bỏ sót và đếm trùng?</p>
+<div class="links">
+<a href="https://github.com/JonathonLuiten/TrackEval" target="_blank" rel="noopener noreferrer">TrackEval</a>
+<a href="https://motchallenge.net/data/MOT17/" target="_blank" rel="noopener noreferrer">MOTChallenge · MOT17</a>
+<a href="https://docs.ultralytics.com/modes/track/" target="_blank" rel="noopener noreferrer">Ultralytics · Tracking</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p6">
+<div class="heading">
+<span class="number">07</span>
+<div>
+<small>Tuần 25–28 · 48 giờ</small>
+<h2>Triển khai mô hình</h2>
+<p>Đo tốc độ trên máy thật, đóng gói mô hình thành dịch vụ có kiểm thử.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w25">
+<small>Tuần 25 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Xuất ONNX và kiểm tra kết quả</h3>
+<p>
+<b>Học</b> · Đồ thị tính toán, opset, đầu vào cố định và động, thứ tự kênh, chuẩn hóa, letterbox và NMS.</p>
+<p>
+<b>Thực hành</b> · Xuất detector sang ONNX ở FP32. Chọn 20 ảnh validation đại diện. Đưa cùng tensor vào PyTorch và ONNX Runtime, giữ thống nhất bước hậu xử lý.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 25">
+<span>
+<b>Đạt khi</b> · So sánh shape và sai lệch số trước NMS nếu lấy được đầu ra thô. Đối chiếu thêm số hộp, vị trí, điểm và mAP. Điều tra ảnh sai khác lớn nhất trước khi tối ưu.</span>
+</label>
+<p class="ask">Khi kết quả lệch sau export, bạn sẽ kiểm tra bước nào trước?</p>
+<div class="links">
+<a href="https://docs.ultralytics.com/modes/export/" target="_blank" rel="noopener noreferrer">Ultralytics · Export</a>
+<a href="https://onnxruntime.ai/docs/tutorials/accelerate-pytorch/" target="_blank" rel="noopener noreferrer">ONNX Runtime</a>
+</div>
+</article>
+<article id="w26">
+<small>Tuần 26 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Đo tốc độ trên máy thật</h3>
+<p>
+<b>Học</b> · Thời gian khởi động, warm-up, FPS, độ trễ p50 và p95, RAM, CPU và GPU. Hiểu đánh đổi giữa FP32, FP16 và INT8.</p>
+<p>
+<b>Thực hành</b> · So PyTorch và ONNX Runtime trên cùng máy, ảnh, batch 1 và luồng xử lý. Chạy khởi động 20 lần rồi đo 3 lượt, mỗi lượt 100 ảnh hoặc khung hình. Đồng bộ GPU khi đo nếu có.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 26">
+<span>
+<b>Đạt khi</b> · Ghi máy, phiên bản, độ phân giải, số luồng, độ chính xác và p95. Chia thời gian đọc ảnh, tiền xử lý, suy luận và hậu xử lý. Kết luận nút thắt thực tế.</span>
+</label>
+<p class="ask">Vì sao suy luận nhanh hơn mà FPS toàn hệ thống có thể giữ nguyên?</p>
+<div class="links">
+<a href="https://onnxruntime.ai/docs/tutorials/accelerate-pytorch/" target="_blank" rel="noopener noreferrer">ONNX Runtime</a>
+<a href="https://docs.ultralytics.com/modes/export/" target="_blank" rel="noopener noreferrer">Ultralytics · Export</a>
+</div>
+</article>
+<article id="w27">
+<small>Tuần 27 &nbsp; / &nbsp; 12 giờ</small>
+<h3>API và lưu sự kiện</h3>
+<p>
+<b>Học</b> · HTTP, JSON, status code, schema, log, SQL căn bản, truy vấn tham số hóa và vòng đời mô hình.</p>
+<p>
+<b>Thực hành</b> · Viết FastAPI với GET /health, GET /version, POST /predict. Nạp mô hình một lần. Giới hạn dung lượng ảnh, từ chối tệp hỏng và ghi số lượt tổng hợp vào SQLite.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 27">
+<span>
+<b>Đạt khi</b> · Tạo test ảnh hợp lệ, sai định dạng, quá lớn và không có đối tượng. Viết truy vấn tổng hợp theo giờ. Chỉ lưu thông tin cần thiết, không lưu ảnh gốc mặc định.</span>
+</label>
+<p class="ask">Điểm khác nhau giữa dịch vụ đang chạy và mô hình đã sẵn sàng là gì?</p>
+<div class="links">
+<a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">FastAPI Tutorial</a>
+<a href="https://docs.python.org/3/library/sqlite3.html" target="_blank" rel="noopener noreferrer">Python · SQLite</a>
+<a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener noreferrer">pytest · Get started</a>
+</div>
+</article>
+<article id="w28">
+<small>Tuần 28 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Docker và chạy lại từ đầu</h3>
+<p>
+<b>Học</b> · Dockerfile, biến môi trường, volume, phiên bản phụ thuộc, pytest và cách kiểm thử tự động khi thay đổi code.</p>
+<p>
+<b>Thực hành</b> · Đóng gói bản CPU có thể chạy trên laptop. Gắn weights từ ngoài container hoặc có bước tải được phép. Thêm kiểm thử IoU, đổi tọa độ và yêu cầu API mẫu.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 28">
+<span>
+<b>Đạt khi</b> · Từ thư mục mới, làm theo README để khởi động và gọi API. Thử thiếu weights và sai cấu hình. Ghi cách xử lý khi Docker không sẵn có bằng venv.</span>
+</label>
+<p class="ask">Làm sao để đồng đội tái tạo đúng kết quả trên máy khác?</p>
+<div class="links">
+<a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener noreferrer">Docker · Get started</a>
+<a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">FastAPI Tutorial</a>
+<a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener noreferrer">pytest · Get started</a>
+</div>
+</article>
+</div>
+</section>
+<section class="phase" id="p7">
+<div class="heading">
+<span class="number">08</span>
+<div>
+<small>Tuần 29–32 · 48 giờ</small>
+<h2>Vận hành và phỏng vấn</h2>
+<p>Kiểm tra khả năng phục hồi, hoàn thiện hồ sơ và luyện bảo vệ quyết định kỹ thuật.</p>
+</div>
+</div>
+<div class="weeks">
+<article id="w29">
+<small>Tuần 29 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Camera và xử lý thời gian thực</h3>
+<p>
+<b>Học</b> · Hàng đợi hữu hạn, xử lý bất đồng bộ, tốc độ tiếp nhận và tốc độ xử lý, khung hình cũ.</p>
+<p>
+<b>Thực hành</b> · Dùng webcam hoặc phát video theo tốc độ thật. Tách bước đọc ảnh và suy luận. So sánh xử lý tuần tự với hàng đợi giới hạn ưu tiên ảnh mới. Ghi timestamp và số khung bị bỏ.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 29">
+<span>
+<b>Đạt khi</b> · Chạy liên tục 10 phút. So sánh FPS, p95 từ lúc nhận ảnh đến khi có kết quả, bộ nhớ và sai số đếm. Giải thích tác động khi bỏ khung hình.</span>
+</label>
+<p class="ask">Khi nào nên bỏ khung hình và khi nào phải giữ đủ?</p>
+<div class="links">
+<a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener noreferrer">OpenCV Python</a>
+<a href="https://docs.ultralytics.com/modes/track/" target="_blank" rel="noopener noreferrer">Ultralytics · Tracking</a>
+</div>
+</article>
+<article id="w30">
+<small>Tuần 30 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Phục hồi lỗi và quan sát hệ thống</h3>
+<p>
+<b>Học</b> · Kiểm tra tình trạng camera, dữ liệu quá hạn, phiên bản mô hình, log có cấu trúc và quay lại phiên bản cũ.</p>
+<p>
+<b>Thực hành</b> · Mô phỏng mất nguồn video, khung hình bị lặp và tải sai weights. Thêm cảnh báo, giới hạn số lần thử lại, đánh dấu dữ liệu cũ và lưu tiến độ đếm để tránh lặp sự kiện.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 30">
+<span>
+<b>Đạt khi</b> · Lập bảng sự cố, tín hiệu phát hiện, hành vi mong muốn và thời gian phục hồi thực đo. Kiểm tra sau khởi động lại và thử đổi về mô hình trước.</span>
+</label>
+<p class="ask">Khi camera ngắt, người dùng phân biệt thế nào giữa không có người và mất dữ liệu?</p>
+<div class="links">
+<a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">FastAPI Tutorial</a>
+<a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener noreferrer">pytest · Get started</a>
+</div>
+</article>
+<article id="w31">
+<small>Tuần 31 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Đồ án · Hệ thống đếm lượt</h3>
+<p>
+<b>Học</b> · Kết nối camera, detector, tracker, logic sự kiện, API và báo cáo thành một sản phẩm chạy được từ đầu đến cuối.</p>
+<p>
+<b>Thực hành</b> · Tạo sơ đồ kiến trúc, video 60–90 giây, lệnh demo và bảng so sánh hai cấu hình. Dùng video tự quay có đồng ý hoặc mô phỏng nếu không được phép phát hành dữ liệu.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 31">
+<span>
+<b>Đạt khi</b> · Nhờ người khác hoặc dùng môi trường sạch chạy thử. Trình bày số lượt thực và dự đoán, p95, FPS, máy đo, lỗi còn lại và cách phục hồi. Phân biệt kết quả trên laptop với kết quả Edge.</span>
+</label>
+<p class="ask">Nếu cần giảm 30% độ trễ, bạn sẽ đo và thay đổi gì trước?</p>
+<div class="links">
+<a href="https://onnxruntime.ai/docs/tutorials/accelerate-pytorch/" target="_blank" rel="noopener noreferrer">ONNX Runtime</a>
+<a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener noreferrer">Docker · Get started</a>
+</div>
+</article>
+<article id="w32">
+<small>Tuần 32 &nbsp; / &nbsp; 12 giờ</small>
+<h3>Phỏng vấn và vòng phản hồi</h3>
+<p>
+<b>Học</b> · Ôn cấu trúc dữ liệu, độ phức tạp, NumPy, CNN, leakage, NMS, tracking và cách đọc tài liệu tiếng Anh.</p>
+<p>
+<b>Thực hành</b> · Tự phỏng vấn 45 phút gồm 15 phút viết IoU hoặc xử lý mảng, 15 phút bảo vệ dự án và 15 phút chẩn đoán hệ thống chậm. Thu âm phần giới thiệu dự án hai phút bằng tiếng Anh.</p>
+<label>
+<input type="checkbox" aria-label="Hoàn thành tuần 32">
+<span>
+<b>Đạt khi</b> · Chọn ba mô tả việc làm thật, nối mỗi yêu cầu với bằng chứng và ghi hai khoảng trống cần học tiếp. Cập nhật CV, ghim ba repo, kiểm tra liên kết và tiếp tục ứng tuyển theo phản hồi.</span>
+</label>
+<p class="ask">Quyết định kỹ thuật nào của bạn đã thay đổi sau khi xem dữ liệu?</p>
+<div class="links">
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Roadmap GitHub</a>
+<a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n</a>
+<a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">Pro Git · Ch. 1–3</a>
+</div>
+</article>
+</div>
+</section>
+<section class="ref">
+<h2>Nguồn và phạm vi</h2>
+<p>Các tin tuyển dụng dưới đây dùng để đối chiếu kỹ năng và có thể đã hết hạn. Thời lượng, dữ liệu thực hành và mốc ứng tuyển là đề xuất của kế hoạch này.</p>
+<p>
+<strong>
+<a href="https://sadhanasharma26.github.io/computer-vision-roadmap/roadmap.html" target="_blank" rel="noopener noreferrer">Computer Vision Roadmap · GitHub</a>
+</strong> · Lấy phần toán, tự viết bộ lọc, hình học, CNN và bài luyện phỏng vấn. Phần dựng hình 3D được chuyển sang nhánh chuyên sâu.</p>
+<p>
+<strong>Computer Vision & Edge AI Roadmap (2026) · 13 ảnh trong ZIP</strong> · Ảnh 1–4 cho nền tảng và hai dự án đầu. Ảnh 5–7 cho dữ liệu, phát hiện và theo dõi. Ảnh 8–12 cho tối ưu, đo hiệu năng và phục hồi. Ảnh 13 cho tài liệu học. Bốn dự án cuối được gộp thành các phiên bản của đồ án camera.</p>
+<p>
+<strong>
+<a href="https://vn.joboko.com/viec-lam-ai-computer-vision-intern-xvi6720375" target="_blank" rel="noopener noreferrer">Integrix · AI / Computer Vision Intern</a>
+</strong> · Ví dụ vị trí coi Python cơ bản là nền tảng và kinh nghiệm với công cụ CV là điểm cộng.</p>
+<p>
+<strong>
+<a href="https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/AI-Fresher--Computer-Vision---Video-Analytics-_R67274" target="_blank" rel="noopener noreferrer">Motorola Solutions · AI Fresher, Computer Vision & Video Analytics</a>
+</strong> · Tham khảo yêu cầu về kiểm soát nhãn, mô hình nhẹ, phân tích video và thử hiệu năng trên thiết bị.</p>
+<p>
+<strong>
+<a href="https://www.vega.vn/vi/tuyen-dung/da-het-han/Fresher-AI-Engineer" target="_blank" rel="noopener noreferrer">Vega · Fresher AI Engineer</a>
+</strong> · Tham khảo trọng tâm xác suất, thuật toán, lập trình, học máy và đọc tài liệu tiếng Anh.</p>
+</section>
+<p class="footer">
+<a href="#start">↑ Về đầu lộ trình</a>
+</p>
+</main>
+<script>const all=[...document.querySelectorAll('article')], boxes=all.map(a=>a.querySelector('input')), key='cv-roadmap-32-v1';
+const get=id=>document.getElementById(id),msg=t=>get('message').textContent=t;
+function show(save=false){
+ let done=0;
+ boxes.forEach((b,i)=>{if(b.checked)done++;all[i].classList.toggle('done',b.checked);all[i].hidden=get('filter').value==='todo'&&b.checked});
+ document.querySelectorAll('.phase').forEach(p=>p.hidden=!p.querySelector('article:not([hidden])'));
+ get('total').textContent=done+' / 32 tuần';get('progress').value=done;get('next').textContent=done===32?'Xem hồ sơ':'Học tiếp · Tuần '+(boxes.findIndex(b=>!b.checked)+1);
+ if(save)try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)))}catch{msg('Trình duyệt chặn lưu cục bộ. Hãy chọn Sao lưu để giữ tiến độ.')}
+}
+function restore(a){if(!Array.isArray(a)||a.length!==32||a.some(x=>typeof x!=='boolean'))throw Error();boxes.forEach((b,i)=>b.checked=a[i]);}
+try{const s=localStorage.getItem(key);if(s)restore(JSON.parse(s))}catch{msg('Không đọc được tiến độ cục bộ. Có thể nhập lại bản sao lưu.')}
+boxes.forEach(b=>b.onchange=()=>show(true));get('filter').onchange=()=>show();
+get('next').onclick=()=>{let i=boxes.findIndex(b=>!b.checked);(i<0?get('career'):all[i]).scrollIntoView();if(i<0)get('career').open=true};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{get('filter').value='all';show();const t=document.querySelector(a.getAttribute('href'));if(t.tagName==='DETAILS')t.open=true}));
+get('backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(boxes.map(b=>b.checked))],{type:'application/json'}));a.download='tien-do-cv.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+get('import').onclick=()=>get('file').click();get('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{let v=JSON.parse(await file.text());if(confirm('Thay tiến độ đang lưu bằng bản đã chọn?')){restore(v);show(true)}}catch{msg('Tệp không đúng định dạng sao lưu 32 tuần.')}e.target.value=''};
+let old,folded;window.onbeforeprint=()=>{old=get('filter').value;get('filter').value='all';show();folded=[...document.querySelectorAll('details:not([open])')];folded.forEach(d=>d.open=true)};
+window.onafterprint=()=>{get('filter').value=old||'all';show();folded?.forEach(d=>d.open=false)};
+get('print').onclick=()=>window.print();show();</script>
+</body>
+</html>
